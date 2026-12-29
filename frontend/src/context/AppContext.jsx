@@ -288,7 +288,6 @@ export function AppProvider({ children }) {
 
   const [notifications, setNotifications] = useState([])
   const [toasts, setToasts] = useState([])
-  const [upgradeModalOpen, setUpgradeModalOpen] = useState(false)
   const [demoModalOpen, setDemoModalOpen] = useState(false)
 
   // Persistent selected file & background upload/processing job across route changes
@@ -1084,8 +1083,6 @@ export function AppProvider({ children }) {
     toasts,
     showToast,
     dismissToast,
-    upgradeModalOpen,
-    setUpgradeModalOpen,
     demoModalOpen,
     setDemoModalOpen,
     selectedVideo,

@@ -3,21 +3,17 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/useApp'
 import AuroraBackground from './AuroraBackground'
 import BrandLogo from './BrandLogo'
-import { Modal } from './ui/Primitives'
 import {
-  IconArrowRight,
   IconBell,
   IconCheck,
   IconChevronDown,
   IconClose,
-  IconCrown,
   IconFolder,
   IconHome,
   IconLogout,
   IconMenu,
   IconSettings,
   IconSliders,
-  IconSparkles,
   IconUploadCloud,
 } from './Icons'
 import './AppShell.css'
@@ -35,9 +31,6 @@ export default function AppShell({ children, pageTitle = '', subtitle = '', wide
     user,
     notifications,
     markNotificationsRead,
-    upgradeModalOpen,
-    setUpgradeModalOpen,
-    updateUserProfile,
     activeJob,
     acknowledgeJob,
     logout,
@@ -86,12 +79,6 @@ export default function AppShell({ children, pageTitle = '', subtitle = '', wide
     if (next && unreadCount > 0) {
       markNotificationsRead()
     }
-  }
-
-  function handleActivatePro() {
-    updateUserProfile({ plan: 'Pro Studio' })
-    setUpgradeModalOpen(false)
-    showToast('MIMIC Pro Studio unlocked for your account.', 'success')
   }
 
   function handleOpenFinishedResult() {
@@ -161,31 +148,6 @@ export default function AppShell({ children, pageTitle = '', subtitle = '', wide
         </nav>
 
         <div className="shell-sidebar-footer">
-          <div className="pro-card">
-            <div className="pro-card-top">
-              <div className="pro-crown">
-                <IconCrown size={15} />
-              </div>
-              <div>
-                <h4>{user.plan === 'Pro Studio' ? 'Pro Studio' : 'Standard Plan'}</h4>
-                <span>{user.plan === 'Pro Studio' ? 'Lossless & priority mix' : '48kHz Foley pipeline'}</span>
-              </div>
-            </div>
-            {user.plan !== 'Pro Studio' ? (
-              <button
-                type="button"
-                className="btn-glass pro-btn"
-                onClick={() => setUpgradeModalOpen(true)}
-              >
-                Upgrade to Pro <IconArrowRight size={13} />
-              </button>
-            ) : (
-              <div className="pro-active-pill">
-                <IconCheck size={13} /> Active Plan
-              </div>
-            )}
-          </div>
-
           <div className="sidebar-user-row">
             <Link to="/settings" className="sidebar-user-link" onClick={() => setSidebarOpen(false)}>
               <span className="sidebar-user-avatar">{user.initials || 'U'}</span>
@@ -315,7 +277,6 @@ export default function AppShell({ children, pageTitle = '', subtitle = '', wide
                     <div className="account-dropdown-head">
                       <strong>{user.name || 'Creator'}</strong>
                       <span>{user.email || 'Authenticated session'}</span>
-                      <small className="account-plan-chip">{user.plan || 'Free'} Plan</small>
                     </div>
                     <div className="account-dropdown-links">
                       <Link
@@ -325,18 +286,6 @@ export default function AppShell({ children, pageTitle = '', subtitle = '', wide
                       >
                         <IconSettings size={14} /> Profile &amp; Settings
                       </Link>
-                      {user.plan !== 'Pro Studio' && (
-                        <button
-                          type="button"
-                          className="account-menu-item"
-                          onClick={() => {
-                            setAccountOpen(false)
-                            setUpgradeModalOpen(true)
-                          }}
-                        >
-                          <IconCrown size={14} /> Upgrade to Pro
-                        </button>
-                      )}
                       <button
                         type="button"
                         className="account-menu-item is-danger"
@@ -368,40 +317,6 @@ export default function AppShell({ children, pageTitle = '', subtitle = '', wide
           {children}
         </main>
       </div>
-
-      <Modal
-        open={upgradeModalOpen}
-        onClose={() => setUpgradeModalOpen(false)}
-        title="MIMIC Pro Studio"
-        maxWidth={440}
-      >
-        <div className="pro-modal-body">
-          <div className="modal-pro-badge">
-            <IconCrown size={20} />
-          </div>
-          <p className="modal-sub">
-            Unlock lossless 48kHz multi-stem exports, extended uploads, and full multitrack audio layering.
-          </p>
-          <ul className="pro-perks">
-            <li><IconCheck size={15} /> Video uploads up to 2GB in MP4, MOV &amp; AVI</li>
-            <li><IconCheck size={15} /> Multi-event Foley stems &amp; custom prompt tuning</li>
-            <li><IconCheck size={15} /> Lossless 48kHz WAV/MP4 render export in Studio</li>
-            <li><IconCheck size={15} /> Priority GPU FoleyCrafter queue</li>
-          </ul>
-          <div className="modal-actions">
-            <button type="button" className="btn-glow" onClick={handleActivatePro}>
-              <IconSparkles size={15} /> Activate Pro Studio
-            </button>
-            <button
-              type="button"
-              className="btn-glass"
-              onClick={() => setUpgradeModalOpen(false)}
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      </Modal>
     </div>
   )
 }

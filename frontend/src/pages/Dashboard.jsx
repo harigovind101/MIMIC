@@ -52,7 +52,7 @@ export default function Dashboard() {
   return (
     <AppShell
       pageTitle={`Welcome back, ${firstName}`}
-      subtitle={`${user?.plan || 'Free'} Plan • ${projects.length} project${projects.length === 1 ? '' : 's'} synced to your workspace`}
+      subtitle={`${projects.length} project${projects.length === 1 ? '' : 's'} synced to your workspace`}
     >
       {/* 4 Crisp Workspace Metrics */}
       <section className="kpi-grid anim-up">
