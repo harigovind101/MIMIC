@@ -1,0 +1,261 @@
+.project-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #0d1018;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.thumb-svg,
+.project-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.thumb-play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(15, 18, 28, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.project-thumb:hover .thumb-svg,
+.project-thumb:hover video {
+  transform: scale(1.03);
+}
+
+.project-thumb:hover .thumb-play-badge {
+  transform: translate(-50%, -50%) scale(1.05);
+  background: #4f46e5;
+  border-color: rgba(165, 180, 252, 0.6);
+}
+
+/* Scene Animations — Active when playing OR hovered on dashboard/project cards */
+.project-thumb svg * {
+  transform-box: fill-box;
+}
+
+.project-thumb.is-playing .anim-walker-body,
+.project-thumb.animate-hover:hover .anim-walker-body {
+  animation: walkBob 0.55s ease-in-out infinite;
+}
+.project-thumb.is-playing .anim-leg-l,
+.project-thumb.animate-hover:hover .anim-leg-l {
+  transform-origin: top center;
+  animation: swingForward 0.55s ease-in-out infinite alternate;
+}
+.project-thumb.is-playing .anim-leg-r,
+.project-thumb.animate-hover:hover .anim-leg-r {
+  transform-origin: top center;
+  animation: swingBackward 0.55s ease-in-out infinite alternate;
+}
+.project-thumb.is-playing .anim-arm-l,
+.project-thumb.animate-hover:hover .anim-arm-l {
+  transform-origin: top center;
+  animation: swingBackward 0.55s ease-in-out infinite alternate;
+}
+.project-thumb.is-playing .anim-arm-r,
+.project-thumb.animate-hover:hover .anim-arm-r {
+  transform-origin: top center;
+  animation: swingForward 0.55s ease-in-out infinite alternate;
+}
+.project-thumb.is-playing .anim-road-dash,
+.project-thumb.animate-hover:hover .anim-road-dash {
+  animation: roadScroll 0.65s linear infinite;
+}
+.project-thumb.is-playing .anim-walk-cloud,
+.project-thumb.animate-hover:hover .anim-walk-cloud {
+  animation: cloudDrift 8s linear infinite;
+}
+
+/* Car Drive */
+.project-thumb.is-playing .anim-car-body,
+.project-thumb.animate-hover:hover .anim-car-body {
+  animation: carBounce 0.45s ease-in-out infinite;
+}
+.project-thumb.is-playing .anim-wheel-l,
+.project-thumb.is-playing .anim-wheel-r,
+.project-thumb.animate-hover:hover .anim-wheel-l,
+.project-thumb.animate-hover:hover .anim-wheel-r {
+  transform-origin: center;
+  animation: wheelSpin 0.5s linear infinite;
+}
+.project-thumb.is-playing .anim-car-road,
+.project-thumb.animate-hover:hover .anim-car-road {
+  animation: carRoadScroll 0.45s linear infinite;
+}
+.project-thumb.is-playing .anim-car-bg,
+.project-thumb.animate-hover:hover .anim-car-bg {
+  animation: cloudDrift 2.4s linear infinite;
+}
+.project-thumb.is-playing .anim-headlight,
+.project-thumb.animate-hover:hover .anim-headlight {
+  animation: headlightPulse 1.4s ease-in-out infinite;
+}
+
+/* Door Open */
+.project-thumb.is-playing .anim-door-leaf,
+.project-thumb.animate-hover:hover .anim-door-leaf {
+  transform-origin: left center;
+  animation: doorSwing 2.2s ease-in-out infinite alternate;
+}
+.project-thumb.is-playing .anim-door-glow,
+.project-thumb.animate-hover:hover .anim-door-glow {
+  animation: doorGlowPulse 2.2s ease-in-out infinite alternate;
+}
+
+/* Rain Scene */
+.project-thumb.is-playing .anim-rain-group-a,
+.project-thumb.animate-hover:hover .anim-rain-group-a {
+  animation: rainFall 0.65s linear infinite;
+}
+.project-thumb.is-playing .anim-rain-group-b,
+.project-thumb.animate-hover:hover .anim-rain-group-b {
+  animation: rainFall 0.65s linear infinite 0.32s;
+}
+.project-thumb.is-playing .anim-ripple-1,
+.project-thumb.animate-hover:hover .anim-ripple-1 {
+  transform-origin: center;
+  animation: rippleExpand 1.4s ease-out infinite;
+}
+.project-thumb.is-playing .anim-ripple-2,
+.project-thumb.animate-hover:hover .anim-ripple-2 {
+  transform-origin: center;
+  animation: rippleExpand 1.4s ease-out infinite 0.45s;
+}
+.project-thumb.is-playing .anim-ripple-3,
+.project-thumb.animate-hover:hover .anim-ripple-3 {
+  transform-origin: center;
+  animation: rippleExpand 1.4s ease-out infinite 0.9s;
+}
+
+/* Soccer Kick */
+.project-thumb.is-playing .anim-kick-leg,
+.project-thumb.animate-hover:hover .anim-kick-leg {
+  transform-origin: top center;
+  animation: kickSwing 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.project-thumb.is-playing .anim-soccer-ball,
+.project-thumb.animate-hover:hover .anim-soccer-ball {
+  transform-origin: center;
+  animation: soccerArc 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+.project-thumb.is-playing .anim-kick-ring,
+.project-thumb.animate-hover:hover .anim-kick-ring {
+  transform-origin: center;
+  animation: kickImpact 1.8s ease-out infinite;
+}
+
+@keyframes walkBob {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes swingForward {
+  from { transform: rotate(-20deg); }
+  to { transform: rotate(22deg); }
+}
+
+@keyframes swingBackward {
+  from { transform: rotate(22deg); }
+  to { transform: rotate(-20deg); }
+}
+
+@keyframes roadScroll {
+  from { stroke-dashoffset: 26; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes cloudDrift {
+  0% { transform: translateX(10px); }
+  100% { transform: translateX(-18px); }
+}
+
+@keyframes carBounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes carRoadScroll {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: 64; }
+}
+
+@keyframes headlightPulse {
+  0%, 100% { opacity: 0.14; }
+  50% { opacity: 0.28; }
+}
+
+@keyframes doorSwing {
+  0%, 15% { transform: scaleX(1); }
+  75%, 100% { transform: scaleX(0.28) skewY(-8deg); }
+}
+
+@keyframes doorGlowPulse {
+  0%, 15% { opacity: 0.04; }
+  75%, 100% { opacity: 0.34; }
+}
+
+@keyframes rainFall {
+  from {
+    transform: translate(12px, -28px);
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  to {
+    transform: translate(-18px, 66px);
+    opacity: 0.15;
+  }
+}
+
+@keyframes rippleExpand {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes kickSwing {
+  0%, 12% { transform: rotate(-16deg); }
+  32% { transform: rotate(26deg); }
+  65%, 100% { transform: rotate(0deg); }
+}
+
+@keyframes soccerArc {
+  0%, 18% { transform: translate(0px, 0px) rotate(0deg); }
+  48% { transform: translate(62px, -42px) rotate(200deg); }
+  72% { transform: translate(90px, 0px) rotate(310deg); }
+  84% { transform: translate(96px, -10px) rotate(345deg); }
+  100% { transform: translate(98px, 0px) rotate(360deg); }
+}
+
+@keyframes kickImpact {
+  0%, 17% { opacity: 0; transform: scale(0.5); }
+  26% { opacity: 0.85; transform: scale(1.1); }
+  52%, 100% { opacity: 0; transform: scale(2.1); }
+}

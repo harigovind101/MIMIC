@@ -1,0 +1,61 @@
+.sound-waveform {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 4px 2px;
+  overflow: hidden;
+}
+
+.sound-waveform.is-clickable {
+  cursor: pointer;
+}
+
+.sw-bar {
+  flex: 1;
+  min-width: 2px;
+  max-width: 5px;
+  border-radius: 99px;
+  background: linear-gradient(to top, #6d28d9, #8b5cf6 65%, #c4b5fd);
+  transition: height 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  transform-origin: center;
+}
+
+.sound-waveform.variant-cyan .sw-bar {
+  background: linear-gradient(to top, #0284c7, #38bdf8 65%, #bae6fd);
+}
+
+.sound-waveform.variant-blue .sw-bar {
+  background: linear-gradient(to top, #2563eb, #60a5fa 68%, #bfdbfe);
+}
+
+.sound-waveform.variant-emerald .sw-bar {
+  background: linear-gradient(to top, #059669, #34d399 68%, #a7f3d0);
+}
+
+.sound-waveform.variant-amber .sw-bar {
+  background: linear-gradient(to top, #d97706, #fbbf24 68%, #fde68a);
+}
+
+.sound-waveform.is-active .sw-bar {
+  animation: waveBar 1.3s ease-in-out infinite;
+}
+
+.sound-waveform.is-paused .sw-bar {
+  animation: none;
+  transform: scaleY(0.75);
+}
+
+.sound-waveform.is-static .sw-bar {
+  animation: none;
+  transform: none;
+}
+
+.sw-bar.is-unplayed {
+  opacity: 0.26;
+}
+
+.sound-waveform.is-clickable:hover .sw-bar {
+  filter: brightness(1.12);
+}

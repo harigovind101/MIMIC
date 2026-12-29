@@ -1,0 +1,104 @@
+.tilted-stack-wrap {
+  border-radius: 18px;
+  padding: 28px;
+  background: linear-gradient(180deg, rgba(16, 20, 34, 0.94) 0%, rgba(11, 14, 24, 0.98) 100%);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.stack-detail-pane {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stack-active-card {
+  width: 100%;
+  padding: 24px;
+  border-radius: 14px;
+  background: #0b0e18;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+}
+
+.stack-active-card small {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #c4b5fd;
+  margin-bottom: 8px;
+}
+
+.stack-active-card h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #f8fafc;
+}
+
+.stack-active-card p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.stack-3d-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stack-3d-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.stack-3d-row:hover,
+.stack-3d-row.is-selected {
+  transform: translateX(4px);
+  border-color: rgba(139, 92, 246, 0.42);
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.row-title {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #f8fafc;
+}
+
+.row-code {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.stack-3d-row.is-selected .row-code {
+  color: #c4b5fd;
+}
+
+@media (max-width: 900px) {
+  .tilted-stack-wrap {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+  .stack-3d-row:hover,
+  .stack-3d-row.is-selected {
+    transform: none;
+  }
+}

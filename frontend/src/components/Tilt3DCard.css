@@ -1,0 +1,10 @@
+.tilt-3d-card {
+  position: relative;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tilt-3d-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}

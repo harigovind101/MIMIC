@@ -1,0 +1,50 @@
+# Environment & Secrets (never commit!)
+.env
+.env.*
+!.env.example
+*.local
+backend/.env
+frontend/.env.local
+
+# Python
+venv/
+.venv/
+backend/venv/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Frontend build & dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+node_modules/
+dist/
+*.log
+
+# Generated media, uploads & frames
+backend/uploads/
+backend/outputs/
+backend/detected_frames/
+backend/extracted_frames/
+backend/mimic_final_output.mp4
+backend/mimic_mixed_output.mp4
+backend/mimic_output.mp4
+
+# Model weights (downloaded / stored locally under D:\MIMIC_Models)
+*.pt
+*.pth
+*.pth.tar
+*.ckpt
+*.safetensors
+
+# Nested upstream clone (open-mmlab/FoleyCrafter, 642 MB incl. examples & mimic_inputs)
+# Tracked separately or as a patch so we don't commit a broken gitlink or large videos
+FoleyCrafter/
+
+# Editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
